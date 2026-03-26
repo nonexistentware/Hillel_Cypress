@@ -2,7 +2,7 @@ describe("Garage - UI Tests with API Post-Condition", () => {
   let carId;
 
   beforeEach(() => {
-    // Авторизуємось через API
+    
     cy.request({
       method: "POST",
       url: "/api/auth/signin",
@@ -13,7 +13,7 @@ describe("Garage - UI Tests with API Post-Condition", () => {
       },
     });
 
-    // Додаємо машину через API і зберігаємо її ID
+    
     cy.request({
       method: "POST",
       url: "/api/cars",
@@ -34,7 +34,7 @@ describe("Garage - UI Tests with API Post-Condition", () => {
     });
   });
 
-  // Post-condition: видалити машину через API після кожного тесту
+  
   afterEach(() => {
     if (carId) {
       cy.request({
@@ -65,7 +65,6 @@ describe("Garage - UI Tests with API Post-Condition", () => {
     cy.contains("button", "Add car").should("be.visible").click();
     cy.get(".modal-content").should("be.visible");
     cy.contains(".modal-title", "Add a car").should("be.visible");
-    // закриваємо модалку без додавання
     cy.get("button.close").click();
   });
 
