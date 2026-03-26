@@ -12,7 +12,6 @@ describe("API Tests - Cars (Garage)", () => {
     });
   });
 
-  // 1. GET /api/cars/brands
   it("GET car brands - should return 200 and list of brands", () => {
     cy.request("GET", "/api/cars/brands").then((response) => {
       expect(response.status).to.eq(200);
@@ -23,7 +22,6 @@ describe("API Tests - Cars (Garage)", () => {
     });
   });
 
-  // 2. GET /api/cars/brands/:id
   it("GET car brand by id - should return brand with id=1", () => {
     cy.request("GET", "/api/cars/brands/1").then((response) => {
       expect(response.status).to.eq(200);
@@ -33,7 +31,6 @@ describe("API Tests - Cars (Garage)", () => {
     });
   });
 
-  // 3. POST /api/cars
   it("POST car - should create a new car and return 201", () => {
     cy.request({
       method: "POST",
@@ -46,12 +43,10 @@ describe("API Tests - Cars (Garage)", () => {
       expect(response.body.data.carBrandId).to.eq(1);
       expect(response.body.data.carModelId).to.eq(1);
       expect(response.body.data.mileage).to.eq(10000);
-      // cleanup
       cy.request({ method: "DELETE", url: `/api/cars/${response.body.data.id}` });
     });
   });
 
-  // 4. GET /api/cars
   it("GET all cars - should return 200 and array of cars", () => {
     cy.request("GET", "/api/cars").then((response) => {
       expect(response.status).to.eq(200);
@@ -60,7 +55,6 @@ describe("API Tests - Cars (Garage)", () => {
     });
   });
 
-  // 5. GET /api/cars/:id
   it("GET car by id - should return the created car", () => {
     cy.request({
       method: "POST",
@@ -77,7 +71,6 @@ describe("API Tests - Cars (Garage)", () => {
     });
   });
 
-  // 6. PUT /api/cars/:id
   it("PUT car - should update car mileage", () => {
     cy.request({
       method: "POST",
@@ -98,7 +91,6 @@ describe("API Tests - Cars (Garage)", () => {
     });
   });
 
-  // 7. DELETE /api/cars/:id
   it("DELETE car - should delete the created car", () => {
     cy.request({
       method: "POST",
