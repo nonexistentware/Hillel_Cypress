@@ -13,7 +13,6 @@ describe("Profile - Intercept and mock user name", () => {
   });
 
   it("should display 'Polar Bear' as username on Profile page via intercept", () => {
-    // intercept завжди до visit()
     cy.intercept("GET", "/api/users/profile", (req) => {
       req.reply((res) => {
         res.body.data.name = "Polar Bear";
@@ -33,7 +32,6 @@ describe("Profile - Intercept and mock user name", () => {
   });
 
   it("should intercept profile and verify mock data in response", () => {
-    // intercept завжди до visit()
     cy.intercept("GET", "/api/users/profile", (req) => {
       req.reply((res) => {
         res.body.data.name = "Polar Bear";
